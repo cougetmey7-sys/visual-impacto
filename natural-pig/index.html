@@ -135,6 +135,8 @@ dialog::backdrop{background:rgba(0,0,0,.65)}
 {
 /* ---- Datos que se cambian acá ---- */
 const WA='5493541680001';
+// App de ventas: cada pedido confirmado se guarda ahí para el vendedor
+const APP='https://ventas-production-cfd7184a.up.railway.app';
 // Para sumar un vendedor: {id:'nombre-en-el-link', n:'Nombre', wa:'549...'}. Sin wa no aparece el botón de copia.
 const VEND=[{id:'elba',n:'Elba',wa:''},{id:'pigu',n:'Pigu',wa:''}];
 // p: precio por kg [por menor, por mayor, por equipo]
@@ -155,6 +157,10 @@ const m=n=>'$'+nf.format(Math.round(n)),niv=q=>q<300?0:q<=1000?1:q<4000?-1:2,sub
 const NIV=[['Por menor','Menos de 300 kg'],['Por mayor','De 300 a 1.000 kg'],['Por equipo','Más de 4.000 kg']];
 const pista=(p,q)=>!q?'':`<strong class="pr">${sub(p,q)===null?'A cotizar':m(sub(p,q))}</strong>${niv(q)<0?`Entre 1.000 y 4.000 kg te armamos una cotización especial.`:`${nf.format(q)} kg a ${m(p.p[niv(q)])} el kg, ${op(p,q).toLowerCase()}.${niv(q)===0?` Con ${nf.format(300-q)} kg más pagás ${m(p.p[1])} el kg.`:''}`}`;
 const KEY='natural-pig-v2',FORM=['cli','loc','tel','ven'];let S={q:{},f:{},c:{}};
+const COLA=KEY+'-envios',cola=v=>{try{if(v)localStorage.setItem(COLA,JSON.stringify(v));return JSON.parse(localStorage.getItem(COLA)||'[]')}catch{return[]}};
+// Si no hay conexión, el pedido queda guardado y se reintenta la próxima vez que se abre la página
+async function registrar(o){if(o)cola([...cola().filter(x=>x.id!==o.id),o]);for(const x of cola()){try{const r=await fetch(APP+'/api/pedido',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(x),keepalive:true});if(r.ok||r.status===400)cola(cola().filter(y=>JSON.stringify(y)!==JSON.stringify(x)))}catch{}}}
+const nuevoId=()=>([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g,c=>(c^crypto.getRandomValues(new Uint8Array(1))[0]&15>>c/4).toString(16));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},L=()=>P.filter(p=>S.q[p.id]>0);
 
 $('vends').innerHTML=VEND.map(v=>`<option value="${v.n}">`).join('');
@@ -178,17 +184,17 @@ function editar(){$('listo').hidden=true;$('arma').hidden=false}
 $('abrir').addEventListener('click',()=>{lineas();$('dlg').showModal()});$('cerrar').addEventListener('click',()=>$('dlg').close());
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 $('volver').addEventListener('click',editar);
-$('otro').addEventListener('click',()=>{S.q={};S.c={};P.forEach(p=>$('q-'+p.id).value='');editar();save();todo();$('dlg').close()});
+$('otro').addEventListener('click',()=>{S.q={};S.c={};S.id='';P.forEach(p=>$('q-'+p.id).value='');editar();save();todo();$('dlg').close()});
 $('f').addEventListener('submit',e=>{e.preventDefault();const [cli,loc,tel,ven]=FORM.map(i=>$(i).value.trim());
  const falta=!cli?['cli','Escribí tu nombre o el de tu negocio.']:!tel?['tel','Escribí tu WhatsApp para poder responderte.']:!ven?['ven','Escribí el nombre del vendedor que te atiende.']:null;
  $('err').textContent=falta?falta[1]:'';if(falta){$(falta[0]).focus();return}
  const vd=VEND.find(x=>x.n.toLowerCase()===ven.toLowerCase());
  const t=encodeURIComponent(['*PEDIDO NATURAL PIG*','Cliente: '+cli,...(loc?['Localidad: '+loc]:[]),'WhatsApp: '+tel,'Vendedor: '+(vd?vd.n:ven),'',...L().map(p=>`• ${p.n}: ${nf.format(S.q[p.id])} kg${sub(p,S.q[p.id])===null?' (a cotizar)':` x ${m(p.p[niv(S.q[p.id])])} (${op(p,S.q[p.id]).toLowerCase()}) = ${m(sub(p,S.q[p.id]))}`}`),'',`*TOTAL: ${m(total(L()))}*${L().some(p=>sub(p,S.q[p.id])===null)?' + lo que está a cotizar':''}`,'¿Me confirman el pedido?'].join('\n'));
  $('wa1').href=`https://wa.me/${WA}?text=${t}`;$('wa2').hidden=!vd?.wa;if(vd?.wa){$('wa2').href=`https://wa.me/${vd.wa}?text=${t}`;$('wa2').textContent='Enviar copia a '+vd.n}
- $('ltot').textContent='Total de tu pedido: '+m(total(L()))+(L().some(p=>sub(p,S.q[p.id])===null)?' + lo que está a cotizar':'');$('arma').hidden=true;$('listo').hidden=false;$('listo').focus()});
+ $('ltot').textContent='Total de tu pedido: '+m(total(L()))+(L().some(p=>sub(p,S.q[p.id])===null)?' + lo que está a cotizar':'');S.id=S.id||nuevoId();save();registrar({id:S.id,cli,loc,tel,ven:vd?vd.n:ven,items:L().map(p=>({n:p.n,kg:S.q[p.id],pr:niv(S.q[p.id])<0?null:p.p[niv(S.q[p.id])],o:op(p,S.q[p.id])}))});$('arma').hidden=true;$('listo').hidden=false;$('listo').focus()});
 /* Link de cada vendedor: carpetas elba/ y pigu/, que abren esta página con #elba o #pigu */
 function link(){const v=VEND.find(x=>'#'+x.id===location.hash.toLowerCase());if(v){$('ven').value=S.f.ven=v.n;$('atiende').innerHTML='Atención personalizada: <b>'+v.n+'</b>';$('atiende').hidden=false}}
-function start(){try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}P.forEach(p=>$('q-'+p.id).value=txt(S.c[p.id]));FORM.forEach(i=>$(i).value=S.f[i]||'');link();todo()}
+function start(){try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}P.forEach(p=>$('q-'+p.id).value=txt(S.c[p.id]));FORM.forEach(i=>$(i).value=S.f[i]||'');link();todo();registrar()}
 addEventListener('hashchange',link);
 start();
 }
