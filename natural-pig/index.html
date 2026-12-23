@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Catálogo Natural Pig</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Elegí los productos, armá tu carrito y mandá tu pedido por WhatsApp. Venta directa de fábrica.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catálogo Natural Pig">
+<meta property="og:description" content="Elegí los productos, armá tu carrito y mandá tu pedido por WhatsApp.">
+<meta property="og:url" content="https://visualimpacto.com/natural-pig/">
+<meta property="og:image" content="https://visualimpacto.com/natural-pig/img/compartir.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<link rel="icon" href="img/icono.png">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1d1a1b;--card:#2a2627;--line:#4a4446;--ink:#fff;--soft:#c9c4c5;--lima:#cddc4a;--osc:#221f20}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:.95;margin:0}
+p{margin:0}
+.w{max-width:1240px;margin:auto;padding-inline:20px}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+input{width:100%;height:48px;background:var(--bg);border:1px solid #8b8587;border-radius:4px;padding:0 12px}
+label{display:block;font-size:14px;color:var(--soft);margin-top:12px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.btn{display:flex;align-items:center;justify-content:center;min-height:50px;width:100%;padding:8px 16px;border:0;border-radius:4px;background:var(--lima);color:var(--osc);font-weight:700;text-decoration:none;text-align:center}
+.btn.wa{background:#25d366;color:#06240f}
+.btn.alt{background:none;border:1px solid #8b8587;color:#fff}
+.soft{color:var(--soft);font-size:14px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:var(--lima);color:var(--osc)}
+.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px}
+.top strong{font:28px/1 "Bebas Neue",Impact,sans-serif}
+.car{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:0;border-radius:4px;background:var(--osc);color:#fff;font-weight:700}
+.car b{background:var(--lima);color:var(--osc);border-radius:20px;min-width:26px;line-height:26px;text-align:center}
+.hero .w{display:grid;grid-template-columns:1fr 1.15fr;gap:20px;padding-right:0;align-items:center}
+.hero .tx{padding-block:32px}
+.hero .lg{width:190px;display:block;margin-bottom:22px}
+.hero h1{font-size:clamp(50px,7.4vw,92px);color:var(--lima)}
+.hero p{font-size:18px;max-width:36ch;margin-top:12px}
+.hero .fo{width:100%;height:520px;object-fit:cover;object-position:50% 40%;display:block}
+.at{display:inline-block;background:#fff;color:var(--osc);font-weight:600;padding:6px 12px;border-radius:4px;margin-top:16px}
+@media(max-width:700px){.hero .w{grid-template-columns:1fr;padding-inline:0;gap:0}.hero .tx{padding:24px 20px}.hero .lg{width:140px;margin-bottom:16px}.hero .fo{height:280px}}
+</style>
+<header class="top"><div class="w"><strong>Natural Pig</strong><button class="car" id="abrir" aria-haspopup="dialog"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l2.6 12.4a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L21 7H6"/><circle cx="9.5" cy="20.5" r="1.2"/><circle cx="17.5" cy="20.5" r="1.2"/></svg>Carrito <b id="cant">0</b></button></div></header>
+<section class="hero"><div class="w"><div class="tx"><img class="lg" src="img/logo.png" alt="Frigorífico Natural Pig"><h1>Venta directa de fábrica</h1><p>Elegí los productos, poné la cantidad y mandanos tu pedido por WhatsApp. Te pasamos el precio enseguida.</p><span class="at" id="atiende" hidden></span></div><img class="fo" src="img/tapa.jpg" alt="Salames Natural Pig enteros y en fetas"></div></section>
+
+<main class="w">
+<style>
+main{padding-block:36px 48px}
+main>h2{font-size:52px;margin-bottom:18px}
+#prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,310px),1fr));gap:20px}
+.p{background:var(--card);border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.fo2{position:relative}
+.sl{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.sl::-webkit-scrollbar{display:none}
+.sl figure{flex:0 0 100%;margin:0;scroll-snap-align:start;position:relative}
+.sl img{width:100%;height:330px;object-fit:cover;display:block}
+.sl figcaption{position:absolute;left:0;bottom:0;background:var(--lima);color:var(--osc);font-size:14px;font-weight:600;padding:5px 10px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--bg)}
+.vs button{min-height:46px;border:0;background:var(--card);border-bottom:3px solid transparent;font-weight:600;color:var(--soft)}
+.vs button[aria-pressed=true]{color:#fff;border-color:var(--lima)}
+.in{padding:18px;display:flex;flex-direction:column;flex:1}
+.in h3{font-size:40px;color:var(--lima)}
+.q{display:grid;grid-template-columns:50px 1fr 50px;gap:6px;margin:4px 0 10px}
+.q button{height:50px;border:1px solid #8b8587;background:none;border-radius:4px;font-size:24px}
+.q input{height:50px;text-align:center;font-size:20px;font-weight:700}
+.ti{min-height:66px;font-size:14px;color:var(--soft)}.ti strong{display:block;color:#fff;font-size:17px}
+.in .btn{margin-top:auto}
+</style>
+<h2>Nuestros productos</h2>
+<div id="prods"></div>
+</main>
+
+<section class="como">
+<style>
+.como{background:var(--lima);color:var(--osc)}
+.como .w{padding-block:44px}
+.como h2{font-size:clamp(48px,8vw,84px);margin-bottom:20px}
+.como dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.como dl div{border-top:3px solid var(--osc);padding-top:14px}
+.como dt{font:46px/1 "Bebas Neue",Impact,sans-serif}.como dd{margin:6px 0 0;font-size:19px;font-weight:600}
+@media(max-width:700px){.como dl{grid-template-columns:1fr;gap:18px}}
+footer .w{display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding-block:32px}
+footer img{width:120px}footer a{color:var(--lima);font-weight:700;font-size:20px}
+</style>
+<div class="w"><h2>Cómo comprar</h2><dl><div><dt>Por gancho</dt><dd>De 0 a 300 kg</dd></div><div><dt>Por pallet</dt><dd>De 300 a 1.000 kg</dd></div><div><dt>Por equipo</dt><dd>Más de 4.000 kg</dd></div></dl></div>
+</section>
+<footer><div class="w"><img src="img/logo.png" alt=""><div><p>Nuestra calidad a tu mesa</p><p>WhatsApp <a href="https://wa.me/5493541680001" target="_blank" rel="noopener">3541 68-0001</a></p></div></div></footer>
+
+<dialog id="dlg" aria-labelledby="dt">
+<style>
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(440px,100%);max-width:100%;height:100dvh;max-height:100dvh;background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.65)}
+.dc{padding:18px 20px 32px}
+.dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}.dh h2{font-size:44px;color:var(--lima)}
+.x{min-width:44px;height:44px;border:1px solid #8b8587;background:none;border-radius:4px;padding:0 12px}
+.li{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.li input{height:44px;text-align:center;font-weight:700}
+.li .un{font-size:13px;color:var(--soft);text-align:center;display:block}
+.li button{border:0;background:none;color:var(--soft);text-decoration:underline;padding:10px 0;font-size:14px;justify-self:start}
+#err{color:#ffb0b0;font-size:14px;margin:12px 0}
+#listo p{margin:8px 0 14px}#listo .btn{margin-top:8px}
+</style>
+<div class="dc"><div class="dh"><h2 id="dt">Tu carrito</h2><button class="x" id="cerrar">Cerrar</button></div>
+<div id="arma"><div id="lineas"></div>
+<form id="f" novalidate>
+<label for="cli">Tu nombre o negocio</label><input id="cli" autocomplete="organization">
+<label for="loc">Localidad</label><input id="loc" autocomplete="address-level2">
+<label for="tel">Tu WhatsApp</label><input id="tel" type="tel" autocomplete="tel">
+<label for="ven">Vendedor que te atiende</label><input id="ven" list="vends" autocomplete="off" placeholder="Elba o Pigu"><datalist id="vends"></datalist>
+<p id="err" role="alert"></p><button class="btn">Confirmar pedido</button></form></div>
+<div id="listo" tabindex="-1" hidden><p><strong>Último paso:</strong> mandalo por WhatsApp para que nos llegue.</p>
+<a class="btn wa" id="wa1" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+<a class="btn alt" id="wa2" target="_blank" rel="noopener"></a>
+<button class="btn alt" id="volver">Volver a editar</button><button class="btn alt" id="otro">Vaciar y hacer otro pedido</button></div></div>
+</dialog>
+
+<script>
+{
+/* ---- Datos que se cambian acá ---- */
+const WA='5493541680001';
+// Para sumar un vendedor: {id:'nombre-en-el-link', n:'Nombre', wa:'549...'}. Sin wa no aparece el botón de copia.
+const VEND=[{id:'elba',n:'Elba',wa:''},{id:'pigu',n:'Pigu',wa:''}];
+const P=[
+{id:'tira',n:'Salame tira x 3',d:'La tira trae 3 unidades. Se vende por unidad.',u:1,paso:3},
+{id:'puro',n:'Salame puro cerdo',d:'Se vende por kg.'},
+{id:'fino',n:'Salame Milán',d:'Picado fino. Se vende por kg.'},
+{id:'grueso',n:'Salame Crespón',d:'Picado grueso. Se vende por kg.'},
+{id:'bondi',n:'Bondiola',il:1,d:'Se vende por kg.'},
+{id:'queso',n:'Queso de cerdo',d:'Se vende por kg.'}];
+/* ---- Fin de los datos ---- */
+const $=i=>document.getElementById(i),nf=new Intl.NumberFormat('es-AR',{maximumFractionDigits:2}),by=id=>P.find(p=>p.id===id);
+const un=(p,q)=>p.u?(q===1?'unidad':'unidades'):'kg',txt=n=>n?String(n).replace('.',','):'';
+const leer=s=>{s=s.trim();const v=parseFloat(s.includes(',')?s.replace(/\./g,'').replace(',','.'):s.replace(/\.(?=\d{3}(\D|$))/g,''));return v>0?Math.min(v,99999):0};
+const op=q=>q<300?'Compra por gancho':q<=1000?'Compra por pallet':q<4000?'Cotización a medida':'Compra por equipo';
+const pista=(p,q)=>!q?'':p.u?'<strong>Pedido por unidad</strong>Tu vendedor te confirma si va por gancho, pallet o equipo.':`<strong>${op(q)}</strong>${q<300?`Con ${nf.format(300-q)} kg más pasás a pallet.`:q>1000&&q<4000?'Entre 1.000 y 4.000 kg te armamos una cotización especial.':''}`;
+const KEY='natural-pig-v1',FORM=['cli','loc','tel','ven'];let S={q:{},f:{},c:{}};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},L=()=>P.filter(p=>S.q[p.id]>0);
+
+$('vends').innerHTML=VEND.map(v=>`<option value="${v.n}">`).join('');
+$('prods').innerHTML=P.map(p=>`<article class="p"><div class="sl" id="sl-${p.id}" data-s="${p.id}" tabindex="0" aria-label="Fotos de ${p.n}"><figure><img src="img/${p.id}.jpg" alt="${p.n}" loading="lazy">${p.il?'<figcaption>Imagen ilustrativa</figcaption>':''}</figure><figure><img src="img/p-${p.id}.jpg" alt="Picada servida con ${p.n}" loading="lazy"><figcaption>Imagen ilustrativa</figcaption></figure></div><div class="vs"><button data-v="0" data-de="${p.id}" aria-pressed="true">Producto</button><button data-v="1" data-de="${p.id}" aria-pressed="false">En tu picada</button></div><div class="in"><h3>${p.n}</h3><p class="soft">${p.d}</p><label for="q-${p.id}">${p.u?'¿Cuántas unidades?':'¿Cuántos kg?'}</label><div class="q"><button data-d="-1" data-p="${p.id}" aria-label="Restar ${p.n}">−</button><input id="q-${p.id}" data-p="${p.id}" inputmode="decimal" placeholder="0"><button data-d="1" data-p="${p.id}" aria-label="Sumar ${p.n}">+</button></div><div class="ti" id="t-${p.id}" aria-live="polite"></div><button class="btn" id="b-${p.id}" data-add="${p.id}"></button></div></article>`).join('');
+function carta(p){const c=S.c[p.id]||0,q=S.q[p.id]||0;$('t-'+p.id).innerHTML=pista(p,c);$('b-'+p.id).textContent=q&&q===c?'En el carrito ✓':q?'Actualizar carrito':'Agregar al carrito'}
+function cambia(p,v,typed){v=p.u?Math.round(v):v;S.c[p.id]=Math.max(0,v);if(!typed)$('q-'+p.id).value=txt(S.c[p.id]);save();carta(p)}
+$('prods').addEventListener('input',e=>{const i=e.target.dataset.p;if(i)cambia(by(i),leer(e.target.value),true)});
+$('prods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.v){const c=$('sl-'+b.dataset.de);c.scrollTo({left:b.dataset.v*c.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
+ if(b.dataset.add){const p=by(b.dataset.add);if(!S.c[p.id]&&!S.q[p.id]){$('t-'+p.id).innerHTML='<strong>Poné la cantidad primero</strong>';$('q-'+p.id).focus();return}S.q[p.id]=S.c[p.id]||0;editar();save();todo()}
+ else{const p=by(b.dataset.p);cambia(p,(S.c[p.id]||0)+b.dataset.d*(p.paso||10))}});
+document.querySelectorAll('.sl').forEach(c=>c.addEventListener('scroll',()=>{const k=Math.round(c.scrollLeft/c.clientWidth);c.nextElementSibling.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k))},{passive:true}));
+function lineas(){const X=L();$('cant').textContent=X.length;$('f').hidden=!X.length;
+ $('lineas').innerHTML=X.length?X.map(p=>`<div class="li"><div><strong>${p.n}</strong><div class="soft" id="o-${p.id}">${p.u?'Por unidad':op(S.q[p.id])}</div></div><div><input data-l="${p.id}" id="l-${p.id}" inputmode="decimal" value="${txt(S.q[p.id])}" aria-label="Cantidad de ${p.n}"><span class="un">${un(p,S.q[p.id])}</span></div><button data-x="${p.id}" aria-label="Quitar ${p.n}">Quitar</button></div>`).join(''):'<p class="soft">Todavía no agregaste productos. Poné la cantidad en el que quieras y tocá "Agregar al carrito".</p>'}
+function todo(){P.forEach(carta);lineas()}
+$('lineas').addEventListener('change',e=>{const p=by(e.target.dataset.l);if(!p)return;const v=leer(e.target.value);S.q[p.id]=S.c[p.id]=p.u?Math.round(v):v;$('q-'+p.id).value=txt(S.c[p.id]);save();todo()});
+$('lineas').addEventListener('click',e=>{const p=by(e.target.dataset.x);if(!p)return;S.q[p.id]=S.c[p.id]=0;$('q-'+p.id).value='';save();todo();$('cerrar').focus()});
+FORM.forEach(i=>$(i).addEventListener('input',()=>{S.f[i]=$(i).value;save()}));
+function editar(){$('listo').hidden=true;$('arma').hidden=false}
+$('abrir').addEventListener('click',()=>{lineas();$('dlg').showModal()});$('cerrar').addEventListener('click',()=>$('dlg').close());
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('volver').addEventListener('click',editar);
+$('otro').addEventListener('click',()=>{S.q={};S.c={};P.forEach(p=>$('q-'+p.id).value='');editar();save();todo();$('dlg').close()});
+$('f').addEventListener('submit',e=>{e.preventDefault();const [cli,loc,tel,ven]=FORM.map(i=>$(i).value.trim());
+ const falta=!cli?['cli','Escribí tu nombre o el de tu negocio.']:!tel?['tel','Escribí tu WhatsApp para poder responderte.']:!ven?['ven','Escribí el nombre del vendedor que te atiende.']:null;
+ $('err').textContent=falta?falta[1]:'';if(falta){$(falta[0]).focus();return}
+ const vd=VEND.find(x=>x.n.toLowerCase()===ven.toLowerCase());
+ const t=encodeURIComponent(['*PEDIDO NATURAL PIG*','Cliente: '+cli,...(loc?['Localidad: '+loc]:[]),'WhatsApp: '+tel,'Vendedor: '+(vd?vd.n:ven),'',...L().map(p=>`• ${p.n}: ${nf.format(S.q[p.id])} ${un(p,S.q[p.id])}${p.u?'':` (${op(S.q[p.id]).toLowerCase()})`}`),'','Quiero que me pasen el precio.'].join('\n'));
+ $('wa1').href=`https://wa.me/${WA}?text=${t}`;$('wa2').hidden=!vd?.wa;if(vd?.wa){$('wa2').href=`https://wa.me/${vd.wa}?text=${t}`;$('wa2').textContent='Enviar copia a '+vd.n}
+ $('arma').hidden=true;$('listo').hidden=false;$('listo').focus()});
+/* Link de cada vendedor: carpetas elba/ y pigu/, que abren esta página con #elba o #pigu */
+function link(){const v=VEND.find(x=>'#'+x.id===location.hash.toLowerCase());if(v){$('ven').value=S.f.ven=v.n;$('atiende').textContent='Te atiende '+v.n;$('atiende').hidden=false}}
+function start(){try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{}P.forEach(p=>$('q-'+p.id).value=txt(S.c[p.id]));FORM.forEach(i=>$(i).value=S.f[i]||'');link();todo()}
+addEventListener('hashchange',link);
+start();
+}
+</script>
+</body>
+</html>
