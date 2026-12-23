@@ -84,14 +84,16 @@ main>h2{font-size:52px;margin-bottom:18px}
 .como{background:var(--lima);color:var(--osc)}
 .como .w{padding-block:44px}
 .como h2{font-size:clamp(48px,8vw,84px);margin-bottom:20px}
-.como dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.como h2{margin-bottom:8px}.como p{font-size:19px;margin-bottom:24px}.como dd span{display:block;font-size:16px;font-weight:400}
+.como dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
 .como dl div{border-top:3px solid var(--osc);padding-top:14px}
 .como dt{font:46px/1 "Bebas Neue",Impact,sans-serif}.como dd{margin:6px 0 0;font-size:19px;font-weight:600}
-@media(max-width:700px){.como dl{grid-template-columns:1fr;gap:18px}}
+@media(max-width:1000px){.como dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:500px){.como dl{grid-template-columns:1fr;gap:18px}}
 footer .w{display:flex;flex-wrap:wrap;align-items:center;gap:24px;padding-block:32px}
 footer img{width:120px}footer a{color:var(--lima);font-weight:700;font-size:20px}
 </style>
-<div class="w"><h2>Cómo comprar</h2><dl><div><dt>Por gancho</dt><dd>De 0 a 300 kg</dd></div><div><dt>Por pallet</dt><dd>De 300 a 1.000 kg</dd></div><div><dt>Por equipo</dt><dd>Más de 4.000 kg</dd></div></dl></div>
+<div class="w"><h2>Cómo comprar</h2><p>Todos los productos se venden por kg.</p><dl><div><dt>Por pallet</dt><dd>De 300 a 1.000 kg</dd></div><div><dt>Por equipo</dt><dd>Más de 4.000 kg</dd></div><div><dt>Por gancho</dt><dd>Menos de 300 kg<span>Solo para el salame tira x 3</span></dd></div><div><dt>Minorista</dt><dd>Menos de 300 kg<span>Para el resto de los productos</span></dd></div></dl></div>
 </section>
 <footer><div class="w"><img src="img/logo.png" alt=""><div><p>Nuestra calidad a tu mesa</p><p>WhatsApp <a href="https://wa.me/5493541680001" target="_blank" rel="noopener">3541 68-0001</a></p></div></div></footer>
 
@@ -130,7 +132,7 @@ const WA='5493541680001';
 // Para sumar un vendedor: {id:'nombre-en-el-link', n:'Nombre', wa:'549...'}. Sin wa no aparece el botón de copia.
 const VEND=[{id:'elba',n:'Elba',wa:''},{id:'pigu',n:'Pigu',wa:''}];
 const P=[
-{id:'tira',n:'Salame tira x 3',d:'La tira trae 3 unidades. Se vende por unidad.',u:1,paso:3},
+{id:'tira',n:'Salame tira x 3',d:'La tira trae 3 unidades. Se vende por kg.',gancho:1},
 {id:'puro',n:'Salame puro cerdo',d:'Se vende por kg.'},
 {id:'fino',n:'Salame Milán',d:'Picado fino. Se vende por kg.'},
 {id:'grueso',n:'Salame Crespón',d:'Picado grueso. Se vende por kg.'},
@@ -138,27 +140,28 @@ const P=[
 {id:'queso',n:'Queso de cerdo',d:'Se vende por kg.'}];
 /* ---- Fin de los datos ---- */
 const $=i=>document.getElementById(i),nf=new Intl.NumberFormat('es-AR',{maximumFractionDigits:2}),by=id=>P.find(p=>p.id===id);
-const un=(p,q)=>p.u?(q===1?'unidad':'unidades'):'kg',txt=n=>n?String(n).replace('.',','):'';
+const txt=n=>n?String(n).replace('.',','):'';
 const leer=s=>{s=s.trim();const v=parseFloat(s.includes(',')?s.replace(/\./g,'').replace(',','.'):s.replace(/\.(?=\d{3}(\D|$))/g,''));return v>0?Math.min(v,99999):0};
-const op=q=>q<300?'Compra por gancho':q<=1000?'Compra por pallet':q<4000?'Cotización a medida':'Compra por equipo';
-const pista=(p,q)=>!q?'':p.u?'<strong>Pedido por unidad</strong>Tu vendedor te confirma si va por gancho, pallet o equipo.':`<strong>${op(q)}</strong>${q<300?`Con ${nf.format(300-q)} kg más pasás a pallet.`:q>1000&&q<4000?'Entre 1.000 y 4.000 kg te armamos una cotización especial.':''}`;
-const KEY='natural-pig-v1',FORM=['cli','loc','tel','ven'];let S={q:{},f:{},c:{}};
+// Menos de 300 kg: gancho solo en el salame tira x 3; en el resto es precio minorista.
+const op=(p,q)=>q<300?(p.gancho?'Compra por gancho':'Precio minorista'):q<=1000?'Compra por pallet':q<4000?'Cotización a medida':'Compra por equipo';
+const pista=(p,q)=>!q?'':`<strong>${op(p,q)}</strong>${q<300?`Con ${nf.format(300-q)} kg más pasás a pallet.`:q>1000&&q<4000?'Entre 1.000 y 4.000 kg te armamos una cotización especial.':''}`;
+const KEY='natural-pig-v2',FORM=['cli','loc','tel','ven'];let S={q:{},f:{},c:{}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}},L=()=>P.filter(p=>S.q[p.id]>0);
 
 $('vends').innerHTML=VEND.map(v=>`<option value="${v.n}">`).join('');
-$('prods').innerHTML=P.map(p=>`<article class="p"><div class="sl" id="sl-${p.id}" data-s="${p.id}" tabindex="0" aria-label="Fotos de ${p.n}"><figure><img src="img/${p.id}.jpg" alt="${p.n}" loading="lazy">${p.il?'<figcaption>Imagen ilustrativa</figcaption>':''}</figure><figure><img src="img/p-${p.id}.jpg" alt="Picada servida con ${p.n}" loading="lazy"><figcaption>Imagen ilustrativa</figcaption></figure></div><div class="vs"><button data-v="0" data-de="${p.id}" aria-pressed="true">Producto</button><button data-v="1" data-de="${p.id}" aria-pressed="false">En tu picada</button></div><div class="in"><h3>${p.n}</h3><p class="soft">${p.d}</p><label for="q-${p.id}">${p.u?'¿Cuántas unidades?':'¿Cuántos kg?'}</label><div class="q"><button data-d="-1" data-p="${p.id}" aria-label="Restar ${p.n}">−</button><input id="q-${p.id}" data-p="${p.id}" inputmode="decimal" placeholder="0"><button data-d="1" data-p="${p.id}" aria-label="Sumar ${p.n}">+</button></div><div class="ti" id="t-${p.id}" aria-live="polite"></div><button class="btn" id="b-${p.id}" data-add="${p.id}"></button></div></article>`).join('');
+$('prods').innerHTML=P.map(p=>`<article class="p"><div class="sl" id="sl-${p.id}" data-s="${p.id}" tabindex="0" aria-label="Fotos de ${p.n}"><figure><img src="img/${p.id}.jpg" alt="${p.n}" loading="lazy">${p.il?'<figcaption>Imagen ilustrativa</figcaption>':''}</figure><figure><img src="img/p-${p.id}.jpg" alt="Picada servida con ${p.n}" loading="lazy"><figcaption>Imagen ilustrativa</figcaption></figure></div><div class="vs"><button data-v="0" data-de="${p.id}" aria-pressed="true">Producto</button><button data-v="1" data-de="${p.id}" aria-pressed="false">En tu picada</button></div><div class="in"><h3>${p.n}</h3><p class="soft">${p.d}</p><label for="q-${p.id}">¿Cuántos kg?</label><div class="q"><button data-d="-1" data-p="${p.id}" aria-label="Restar ${p.n}">−</button><input id="q-${p.id}" data-p="${p.id}" inputmode="decimal" placeholder="0"><button data-d="1" data-p="${p.id}" aria-label="Sumar ${p.n}">+</button></div><div class="ti" id="t-${p.id}" aria-live="polite"></div><button class="btn" id="b-${p.id}" data-add="${p.id}"></button></div></article>`).join('');
 function carta(p){const c=S.c[p.id]||0,q=S.q[p.id]||0;$('t-'+p.id).innerHTML=pista(p,c);$('b-'+p.id).textContent=q&&q===c?'En el carrito ✓':q?'Actualizar carrito':'Agregar al carrito'}
-function cambia(p,v,typed){v=p.u?Math.round(v):v;S.c[p.id]=Math.max(0,v);if(!typed)$('q-'+p.id).value=txt(S.c[p.id]);save();carta(p)}
+function cambia(p,v,typed){S.c[p.id]=Math.max(0,v);if(!typed)$('q-'+p.id).value=txt(S.c[p.id]);save();carta(p)}
 $('prods').addEventListener('input',e=>{const i=e.target.dataset.p;if(i)cambia(by(i),leer(e.target.value),true)});
 $('prods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.v){const c=$('sl-'+b.dataset.de);c.scrollTo({left:b.dataset.v*c.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
  if(b.dataset.add){const p=by(b.dataset.add);if(!S.c[p.id]&&!S.q[p.id]){$('t-'+p.id).innerHTML='<strong>Poné la cantidad primero</strong>';$('q-'+p.id).focus();return}S.q[p.id]=S.c[p.id]||0;editar();save();todo()}
- else{const p=by(b.dataset.p);cambia(p,(S.c[p.id]||0)+b.dataset.d*(p.paso||10))}});
+ else{const p=by(b.dataset.p);cambia(p,(S.c[p.id]||0)+b.dataset.d*10)}});
 document.querySelectorAll('.sl').forEach(c=>c.addEventListener('scroll',()=>{const k=Math.round(c.scrollLeft/c.clientWidth);c.nextElementSibling.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k))},{passive:true}));
 function lineas(){const X=L();$('cant').textContent=X.length;$('f').hidden=!X.length;
- $('lineas').innerHTML=X.length?X.map(p=>`<div class="li"><div><strong>${p.n}</strong><div class="soft" id="o-${p.id}">${p.u?'Por unidad':op(S.q[p.id])}</div></div><div><input data-l="${p.id}" id="l-${p.id}" inputmode="decimal" value="${txt(S.q[p.id])}" aria-label="Cantidad de ${p.n}"><span class="un">${un(p,S.q[p.id])}</span></div><button data-x="${p.id}" aria-label="Quitar ${p.n}">Quitar</button></div>`).join(''):'<p class="soft">Todavía no agregaste productos. Poné la cantidad en el que quieras y tocá "Agregar al carrito".</p>'}
+ $('lineas').innerHTML=X.length?X.map(p=>`<div class="li"><div><strong>${p.n}</strong><div class="soft" id="o-${p.id}">${op(p,S.q[p.id])}</div></div><div><input data-l="${p.id}" id="l-${p.id}" inputmode="decimal" value="${txt(S.q[p.id])}" aria-label="Cantidad de ${p.n}"><span class="un">kg</span></div><button data-x="${p.id}" aria-label="Quitar ${p.n}">Quitar</button></div>`).join(''):'<p class="soft">Todavía no agregaste productos. Poné la cantidad en el que quieras y tocá "Agregar al carrito".</p>'}
 function todo(){P.forEach(carta);lineas()}
-$('lineas').addEventListener('change',e=>{const p=by(e.target.dataset.l);if(!p)return;const v=leer(e.target.value);S.q[p.id]=S.c[p.id]=p.u?Math.round(v):v;$('q-'+p.id).value=txt(S.c[p.id]);save();todo()});
+$('lineas').addEventListener('change',e=>{const p=by(e.target.dataset.l);if(!p)return;const v=leer(e.target.value);S.q[p.id]=S.c[p.id]=v;$('q-'+p.id).value=txt(S.c[p.id]);save();todo()});
 $('lineas').addEventListener('click',e=>{const p=by(e.target.dataset.x);if(!p)return;S.q[p.id]=S.c[p.id]=0;$('q-'+p.id).value='';save();todo();$('cerrar').focus()});
 FORM.forEach(i=>$(i).addEventListener('input',()=>{S.f[i]=$(i).value;save()}));
 function editar(){$('listo').hidden=true;$('arma').hidden=false}
@@ -170,7 +173,7 @@ $('f').addEventListener('submit',e=>{e.preventDefault();const [cli,loc,tel,ven]=
  const falta=!cli?['cli','Escribí tu nombre o el de tu negocio.']:!tel?['tel','Escribí tu WhatsApp para poder responderte.']:!ven?['ven','Escribí el nombre del vendedor que te atiende.']:null;
  $('err').textContent=falta?falta[1]:'';if(falta){$(falta[0]).focus();return}
  const vd=VEND.find(x=>x.n.toLowerCase()===ven.toLowerCase());
- const t=encodeURIComponent(['*PEDIDO NATURAL PIG*','Cliente: '+cli,...(loc?['Localidad: '+loc]:[]),'WhatsApp: '+tel,'Vendedor: '+(vd?vd.n:ven),'',...L().map(p=>`• ${p.n}: ${nf.format(S.q[p.id])} ${un(p,S.q[p.id])}${p.u?'':` (${op(S.q[p.id]).toLowerCase()})`}`),'','Quiero que me pasen el precio.'].join('\n'));
+ const t=encodeURIComponent(['*PEDIDO NATURAL PIG*','Cliente: '+cli,...(loc?['Localidad: '+loc]:[]),'WhatsApp: '+tel,'Vendedor: '+(vd?vd.n:ven),'',...L().map(p=>`• ${p.n}: ${nf.format(S.q[p.id])} kg (${op(p,S.q[p.id]).toLowerCase()})`),'','Quiero que me pasen el precio.'].join('\n'));
  $('wa1').href=`https://wa.me/${WA}?text=${t}`;$('wa2').hidden=!vd?.wa;if(vd?.wa){$('wa2').href=`https://wa.me/${vd.wa}?text=${t}`;$('wa2').textContent='Enviar copia a '+vd.n}
  $('arma').hidden=true;$('listo').hidden=false;$('listo').focus()});
 /* Link de cada vendedor: carpetas elba/ y pigu/, que abren esta página con #elba o #pigu */
